@@ -1,14 +1,14 @@
-// box is a smart ptrs..allows to store data on the heap
-// - they don't have performance overhead
+// `Box<T>` owns a value stored on the heap and provides pointer indirection.
+// The allocation and indirection have costs; use `Box` when its ownership or
+// indirection is useful, not as a zero-cost optimization.
 //
-// - use when a type whose size can't be known at compile time, but have to use value of that type
-// in a context that requires an exact size
+// - Use it to give a recursive type a finite, known size.
 //
-// - When you have a large amount of data, and you want to transfer ownership but ensure that the data won’t be copied when you do so
+// - Use it to transfer ownership of data without copying the data itself.
 //
-// - When you want to own a value, and you care only that it’s a type that implements a particular
-// trait rather than being of a specific type
+// - Use it for an owned trait object when the concrete type can vary.
 //
+// The indirection here makes each recursive `Cons` node a finite size.
 enum List {
     Cons(i32, Box<List>),
     Nil,

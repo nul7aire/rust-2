@@ -1,5 +1,6 @@
 use std::ops::Deref;
 
+// Returning a reference to the inner value enables `*` and deref coercions.
 impl<T> Deref for MyBox<T> {
     type Target = T;
     //

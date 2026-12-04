@@ -13,6 +13,7 @@ struct Inventory {
 
 impl Inventory {
     fn giveaway(&self, user_preference: Option<ShirtColor>) -> ShirtColor {
+        // Compute the fallback only when the user has no preference.
         user_preference.unwrap_or_else(|| self.most_stocked())
     }
 

@@ -4,6 +4,7 @@ struct Shoe {
     style: String,
 }
 
+/// Consumes the shoe list and returns the shoes matching `shoe_size`.
 fn shoe_in_size(shoes: Vec<Shoe>, shoe_size: u32) -> Vec<Shoe> {
     // the closure gets an item from the iterator => if true value will be included in the iterator
     // produced by the iterator.

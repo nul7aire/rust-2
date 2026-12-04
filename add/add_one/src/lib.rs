@@ -1,9 +1,11 @@
 use rand;
 
+/// Adds two unsigned integers.
 pub fn add(left: u64, right: u64) -> u64 {
     left + right
 }
 
+/// Returns `x` increased by one.
 pub fn add_one(x: i32) -> i32 {
     x + 1
 }

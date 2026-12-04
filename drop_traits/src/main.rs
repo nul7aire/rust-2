@@ -20,7 +20,7 @@ fn main() {
 
     println!("CustomSmartPointers created.");
 
-    // to foce drop an instance; by-pass automatic drop after the end of the scope
+    // Force an instance to drop before the end of its enclosing scope.
     drop(_c);
 
     println!("CustomSmartPointer dropped before the end of main.");

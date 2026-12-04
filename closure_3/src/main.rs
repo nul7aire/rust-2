@@ -15,6 +15,7 @@ let variable = |parameters| {
 */
 fn execute<F>(action: F) -> String
 where
+    // FnOnce permits a closure to consume captured values while being called.
     F: FnOnce() -> String,
 {
     action()
@@ -71,6 +72,7 @@ fn main() {
     println!("{:?}", lst_2);
 
     // taking ownerships with move
+    // `move` transfers the captured `name` into this closure.
     let print_name_second = move || {
         println!("Hello, {name}");
     };
